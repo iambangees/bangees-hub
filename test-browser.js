@@ -47,8 +47,22 @@ const server = http.createServer((req, res) => {
   log("title", (await page.title()).includes("Bangees"));
   log("31 cards rendered", await page.$$eval(".card", els => els.length) === 31);
   log("5 sections", await page.$$eval("#sections section", els => els.length) === 5);
-  log("stats show 31 projects",
+  await page.waitForFunction(
+    () => document.getElementById("stats").textContent.includes("31"),
+    { timeout: 5000 }).catch(() => {});
+  log("stats count up to 31 projects",
     (await page.$eval("#stats", el => el.textContent)).includes("31"));
+  log("marquee has 62 name spans (31 x2 loop)",
+    await page.$$eval("#marqueeTrack span", els => els.length) === 62);
+  log("cards carry category accent attr",
+    await page.$$eval(".card[data-cat]", els => els.length) === 31);
+  log("aurora floaties present",
+    await page.$$eval(".floaty", els => els.length) === 4);
+  await page.waitForFunction(
+    () => document.querySelectorAll(".card.reveal.in").length >= 4,
+    { timeout: 5000 }).catch(() => {});
+  log("reveal animation marks visible cards in",
+    await page.$$eval(".card.reveal.in", els => els.length) >= 4);
   log("YouTube hero link present", await page.$$eval("#heroSocials a",
     els => els.some(a => a.href === "https://www.youtube.com/@iambangees")));
   log("6 hero socials", await page.$$eval("#heroSocials a", els => els.length) === 6);
