@@ -6,6 +6,7 @@
   var SOCIALS = [
     { name: "GitHub", handle: "@iambangees", url: "https://github.com/iambangees", icon: "🐙" },
     { name: "X", handle: "@iamBangees", url: "https://x.com/iamBangees", icon: "𝕏" },
+    { name: "Bangees Labs", handle: "@bangeeslabs", url: "https://x.com/bangeeslabs", icon: "🧪" },
     { name: "YouTube", handle: "@iambangees", url: "https://www.youtube.com/@iambangees", icon: "▶️" },
     { name: "Telegram", handle: "@iambangees", url: "https://t.me/iambangees", icon: "✈️" },
     { name: "Telegram Channel", handle: "@fireliker", url: "https://t.me/fireliker", icon: "📢" },
