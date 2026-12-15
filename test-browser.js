@@ -45,17 +45,17 @@ const server = http.createServer((req, res) => {
   await page.goto(url, { waitUntil: "networkidle0" });
 
   log("title", (await page.title()).includes("Bangees"));
-  log("31 cards rendered", await page.$$eval(".card", els => els.length) === 31);
+  log("35 cards rendered", await page.$$eval(".card", els => els.length) === 35);
   log("5 sections", await page.$$eval("#sections section", els => els.length) === 5);
   await page.waitForFunction(
-    () => document.getElementById("stats").textContent.includes("31"),
+    () => document.getElementById("stats").textContent.includes("35"),
     { timeout: 5000 }).catch(() => {});
-  log("stats count up to 31 projects",
-    (await page.$eval("#stats", el => el.textContent)).includes("31"));
-  log("marquee has 62 name spans (31 x2 loop)",
-    await page.$$eval("#marqueeTrack span", els => els.length) === 62);
+  log("stats count up to 35 projects",
+    (await page.$eval("#stats", el => el.textContent)).includes("35"));
+  log("marquee has 70 name spans (35 x2 loop)",
+    await page.$$eval("#marqueeTrack span", els => els.length) === 70);
   log("cards carry category accent attr",
-    await page.$$eval(".card[data-cat]", els => els.length) === 31);
+    await page.$$eval(".card[data-cat]", els => els.length) === 35);
   log("aurora floaties present",
     await page.$$eval(".floaty", els => els.length) === 4);
   await page.waitForFunction(
@@ -65,9 +65,23 @@ const server = http.createServer((req, res) => {
     await page.$$eval(".card.reveal.in", els => els.length) >= 4);
   log("YouTube hero link present", await page.$$eval("#heroSocials a",
     els => els.some(a => a.href === "https://www.youtube.com/@iambangees")));
-  log("6 hero socials", await page.$$eval("#heroSocials a", els => els.length) === 6);
-  log("3 bot buttons", await page.$$eval(".card .bot", els => els.length) === 3);
+  log("7 hero socials", await page.$$eval("#heroSocials a", els => els.length) === 7);
+  log("4 bot buttons", await page.$$eval(".card .bot", els => els.length) === 4);
   log("6 chips (All + 5)", await page.$$eval(".chip", els => els.length) === 6);
+
+  /* Icon system: SVG everywhere, zero emoji in rendered DOM */
+  log("every card has an SVG icon",
+    await page.$$eval(".card .icon svg.ic", els => els.length) === 35);
+  log("chips + headings + socials carry SVG icons",
+    await page.$$eval(".chip svg.ic, h2 svg.ic, .social svg.ic, .contact svg.ic",
+      els => els.length) >= 6 + 5 + 7 + 7);
+  log("zero emoji in rendered page text", await page.evaluate(() => {
+    const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
+    return !EMOJI.test(document.body.innerText) &&
+      !EMOJI.test(document.getElementById("search").placeholder);
+  }));
+  log("no horizontal overflow desktop", await page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await page.screenshot({ path: path.join(__dirname, "test-screenshot-desktop.png") });
 
   /* Category filter */
@@ -86,18 +100,20 @@ const server = http.createServer((req, res) => {
   log("no-match shows empty state",
     await page.$eval("#empty", el => el.style.display) === "block");
   await page.$eval("#search", el => { el.value = ""; el.dispatchEvent(new Event("input")); });
-  log("clearing search restores 31", await page.$$eval(".card", els => els.length) === 31);
+  log("clearing search restores 35", await page.$$eval(".card", els => els.length) === 35);
 
   /* About/contact */
-  log("contact grid has 6 entries",
-    await page.$$eval("#contactGrid .contact", els => els.length) === 6);
+  log("contact grid has 7 entries",
+    await page.$$eval("#contactGrid .contact", els => els.length) === 7);
   log("footer mentions Built by Bangees",
     (await page.$eval("footer", el => el.textContent)).includes("Built by Bangees"));
 
   /* Mobile viewport + screenshot */
-  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await page.setViewport({ width: 360, height: 740, isMobile: true, hasTouch: true });
   await page.reload({ waitUntil: "networkidle0" });
-  log("mobile still 31 cards", await page.$$eval(".card", els => els.length) === 31);
+  log("mobile still 35 cards", await page.$$eval(".card", els => els.length) === 35);
+  log("no horizontal overflow at 360px", await page.evaluate(
+    () => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await page.screenshot({ path: path.join(__dirname, "test-screenshot-mobile.png") });
 
   log("zero console errors", errors.length === 0, errors.join(" | "));

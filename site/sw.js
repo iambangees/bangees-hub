@@ -1,6 +1,6 @@
 /* Bangees hub service worker — cache-first shell, network-first navigations */
-var CACHE = "bangees-hub-v8";
-var SHELL = ["./", "index.html", "data.js", "helpers.js", "app.js",
+var CACHE = "bangees-hub-v9";
+var SHELL = ["./", "index.html", "data.js", "helpers.js", "icons.js", "app.js",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {

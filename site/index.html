@@ -302,16 +302,85 @@
     .marqueeTrack{transform:none}
     .cursorGlow{display:none}
   }
+
+  /* ---------- icon system + polish (v9) ---------- */
+  .ic{display:block;flex:0 0 auto}
+  .floaty{color:#7cc4ff}
+  .floaty .ic{filter:drop-shadow(0 0 14px rgba(56,182,255,.85))}
+  .floaty.f2{color:#ffb066}.floaty.f3{color:#c4b5fd}.floaty.f4{color:#7dd3fc}
+  .stat{display:inline-flex;align-items:center;gap:8px}
+  .stat .ic{color:var(--accent2);filter:drop-shadow(0 0 8px rgba(56,182,255,.8))}
+  .social .ic{color:#bfe1ff;transition:.18s}
+  .social:hover .ic{color:#fff;filter:drop-shadow(0 0 9px rgba(56,182,255,.95));transform:scale(1.12)}
+  .marqueeTrack i{display:inline-flex;vertical-align:-1px}
+  .searchWrap{position:relative}
+  .search{padding-left:50px;padding-right:50px}
+  .searchIcon{position:absolute;left:17px;top:50%;transform:translateY(-50%);
+    color:var(--muted);pointer-events:none;transition:.2s;z-index:1}
+  .searchWrap:focus-within .searchIcon{color:var(--accent2);
+    filter:drop-shadow(0 0 9px rgba(56,182,255,.9))}
+  .clearSearch{position:absolute;right:10px;top:50%;transform:translateY(-50%) scale(.8);
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(16,36,72,.7);color:var(--muted);cursor:pointer;
+    display:grid;place-items:center;opacity:0;pointer-events:none;transition:.18s}
+  .clearSearch.show{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
+  .clearSearch:hover{color:#fff;border-color:var(--accent2)}
+  .clearSearch:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .chip{display:inline-flex;align-items:center;gap:8px}
+  .chip .ic{color:var(--cat);transition:.18s}
+  .chip.active .ic{color:#fff;filter:drop-shadow(0 0 7px rgba(255,255,255,.8))}
+  h2::before{display:none}
+  .h2Icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+    color:var(--cat);
+    background:radial-gradient(circle at 32% 28%,
+      color-mix(in srgb,var(--cat) 42%,transparent),
+      color-mix(in srgb,var(--cat2) 22%,transparent) 74%);
+    border:1px solid color-mix(in srgb,var(--cat) 52%,transparent);
+    box-shadow:0 0 22px color-mix(in srgb,var(--cat) 42%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.26)}
+  .card .icon{color:#fff}
+  .card .icon .ic{filter:drop-shadow(0 2px 10px color-mix(in srgb,var(--cat) 85%,transparent));
+    transition:transform .25s cubic-bezier(.2,.8,.25,1)}
+  .card:hover .icon .ic{transform:scale(1.14) rotate(-3deg)}
+  .openArrow{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;color:var(--muted);
+    border:1px solid var(--line);background:rgba(8,18,38,.45);
+    opacity:.55;transform:translate(-2px,2px);transition:.22s}
+  .card:hover .openArrow,.card:focus-within .openArrow{opacity:1;transform:none;color:#fff;
+    border-color:color-mix(in srgb,var(--cat) 65%,transparent);
+    background:linear-gradient(135deg,var(--cat2),var(--cat));
+    box-shadow:0 6px 20px color-mix(in srgb,var(--cat) 55%,transparent)}
+  .card .bot{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+  .empty{padding:56px 0 44px}
+  .emptyIcon{width:84px;height:84px;margin:0 auto 16px;border-radius:26px;
+    display:grid;place-items:center;color:var(--accent2);
+    background:radial-gradient(circle at 32% 28%,rgba(56,182,255,.32),rgba(11,107,255,.14) 74%);
+    border:1px dashed rgba(120,170,255,.45);
+    box-shadow:0 0 34px rgba(56,182,255,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+  .empty p{margin:0;line-height:1.6}
+  .contact .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+    color:#bfe1ff;
+    background:radial-gradient(circle at 32% 28%,rgba(56,182,255,.4),rgba(11,107,255,.18) 74%);
+    border:1px solid rgba(120,170,255,.4);
+    box-shadow:0 0 20px rgba(56,182,255,.32),inset 0 1px 0 rgba(255,255,255,.24);
+    transition:.18s}
+  .contact:hover .ci{color:#fff;transform:scale(1.07) rotate(-3deg);
+    box-shadow:0 0 28px rgba(56,182,255,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+  @media (max-width:560px){
+    .card .icon .ic{width:26px;height:26px}
+    .openArrow{top:14px;right:14px;width:30px;height:30px}
+    .h2Icon{width:34px;height:34px;border-radius:11px}
+  }
 </style>
 </head>
 <body>
 <div class="cursorGlow" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <span class="floaty f1" aria-hidden="true">🧠</span>
-    <span class="floaty f2" aria-hidden="true">🍊</span>
-    <span class="floaty f3" aria-hidden="true">🚀</span>
-    <span class="floaty f4" aria-hidden="true">👁️</span>
+    <span class="floaty f1" data-float-icon="brain" aria-hidden="true"></span>
+    <span class="floaty f2" data-float-icon="orangeTarget" aria-hidden="true"></span>
+    <span class="floaty f3" data-float-icon="rocket" aria-hidden="true"></span>
+    <span class="floaty f4" data-float-icon="eye" aria-hidden="true"></span>
     <div class="logo"><img src="pfp.png" alt="Bangees profile picture" width="88" height="88" style="width:100%;height:100%;object-fit:cover;border-radius:26px;display:block"></div>
     <h1>Bangees<span class="dot">.</span></h1>
     <p class="tagline">I build <b>tools, bots and games</b> for the web — mostly free, mostly in your browser. Everything I've shipped lives here.</p>
@@ -321,12 +390,17 @@
   </header>
 
   <div class="controls">
-    <input class="search" id="search" type="search" placeholder="🔎 Search projects… (try &quot;offline&quot;, &quot;JAMB&quot;, &quot;game&quot;)" aria-label="Search projects">
+    <div class="searchWrap">
+      <span class="searchIcon" id="searchIcon" aria-hidden="true"></span>
+      <input class="search" id="search" type="search" placeholder="Search projects… (try &quot;offline&quot;, &quot;JAMB&quot;, &quot;game&quot;)" aria-label="Search projects">
+      <button class="clearSearch" id="clearSearch" type="button" aria-label="Clear search"></button>
+    </div>
     <div class="chips" id="chips" role="tablist" aria-label="Filter by category"></div>
   </div>
 
   <main id="sections"></main>
-  <p class="empty" id="empty">Nothing matches that search yet. Try another word 🙂</p>
+  <div class="empty" id="empty"><span class="emptyIcon" id="emptyIcon" aria-hidden="true"></span>
+    <p>Nothing matches that search yet.<br>Try another word, or clear the filter.</p></div>
 
   <section class="about" id="about">
     <h2>About &amp; contact</h2>
@@ -343,6 +417,7 @@
 
 <script src="data.js"></script>
 <script src="helpers.js"></script>
+<script src="icons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

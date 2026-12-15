@@ -1,6 +1,7 @@
 /* Bangees hub unit tests — node test-unit.js */
 const H = require("./site/helpers.js");
 const D = require("./site/data.js");
+const I = require("./site/icons.js");
 let pass = 0, fail = 0;
 function ok(name, cond) {
   if (cond) { pass++; } else { fail++; console.log("FAIL: " + name); }
@@ -68,5 +69,26 @@ ok("escapeHtml", H.escapeHtml('<a href="x">&\'') ===
   "&lt;a href=&quot;x&quot;&gt;&amp;&#39;");
 ok("normalize", H.normalize("  AbC ") === "abc");
 
+
+/* Icon registry (custom SVG system, zero emoji) */
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
+ok("every project icon exists in registry",
+  D.PROJECTS.every(p => !!I.ICONS[p.icon]));
+ok("every social icon exists in registry",
+  D.SOCIALS.every(p => !!I.ICONS[p.icon]));
+ok("every category has an icon",
+  ["All"].concat(D.CATEGORIES).every(c => !!I.ICONS[I.CATEGORY_ICONS[c]]));
+ok("project icons are unique",
+  new Set(D.PROJECTS.map(p => p.icon)).size === D.PROJECTS.length);
+ok("no emoji in data icons",
+  D.PROJECTS.concat(D.SOCIALS).every(p => !EMOJI.test(p.icon)));
+ok("no emoji anywhere in icon registry markup",
+  Object.values(I.ICONS).every(v => !EMOJI.test(v)));
+ok("icon() renders svg with size",
+  I.icon("brain", 30).includes('<svg') && I.icon("brain", 30).includes('width="30"'));
+ok("icon() falls back for unknown name", I.icon("nope", 20).includes("<svg"));
+ok("registry has 50+ icons", Object.keys(I.ICONS).length >= 50);
+
 console.log("\n" + pass + "/" + (pass + fail) + " unit tests passed");
 process.exit(fail ? 1 : 0);
+
