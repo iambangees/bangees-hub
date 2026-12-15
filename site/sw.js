@@ -1,5 +1,5 @@
 /* Bangees hub service worker — cache-first shell, network-first navigations */
-var CACHE = "bangees-hub-v6";
+var CACHE = "bangees-hub-v7";
 var SHELL = ["./", "index.html", "data.js", "helpers.js", "app.js",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
