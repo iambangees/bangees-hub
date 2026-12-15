@@ -79,6 +79,9 @@
       blurb: "A drum machine in your browser — pads, sequencer, presets." },
 
     /* Everyday Tools */
+    { name: "CV Naija", icon: "📄", category: "Everyday Tools",
+      url: "https://iambangees.github.io/cv-naija/",
+      blurb: "Free CV builder — 4 templates, ATS-safe option, NYSC field, PDF export." },
     { name: "Invoice Naija", icon: "🧾", category: "Everyday Tools",
       url: "https://iambangees.github.io/invoice-naija/",
       blurb: "Free invoices & receipts for small businesses — bank details, amount in words, PDF." },
