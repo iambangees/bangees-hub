@@ -85,7 +85,7 @@
     /* Everyday Tools */
     { name: "CV Naija", icon: "cvDoc", category: "Everyday Tools",
       url: "https://iambangees.github.io/cv-naija/",
-      blurb: "Free CV builder — 4 templates, ATS-safe option, NYSC field, PDF export." },
+      blurb: "Free CV builder — 6 templates, ATS-safe option, NYSC field, PDF export." },
     { name: "Invoice Naija", icon: "receipt", category: "Everyday Tools",
       url: "https://iambangees.github.io/invoice-naija/",
       blurb: "Free invoices & receipts for small businesses — bank details, amount in words, PDF." },
