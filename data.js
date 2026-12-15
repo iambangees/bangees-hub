@@ -36,12 +36,15 @@
     { name: "PicToDraw", icon: "✏️", category: "AI & Smart Tools",
       url: "https://iambangees.github.io/pic-to-draw/",
       blurb: "Learn to draw any picture, step by step." },
+    { name: "CutLab", icon: "🎞️", category: "AI & Smart Tools",
+      url: "https://iambangees.github.io/cutlab/",
+      blurb: "CapCut-style video editor in your browser — timeline, text, filters, music, export." },
     { name: "TrendLab", icon: "🎬", category: "AI & Smart Tools",
       url: "https://iambangees.github.io/trend-lab/",
       blurb: "Put your face and body into trend videos." },
     { name: "Scan to 3D", icon: "🧊", category: "AI & Smart Tools",
       url: "https://iambangees.github.io/scan-to-3d/",
-      blurb: "Turn a photo into a 3D-printable relief plate." },
+      blurb: "360° scan an item, spin it, export a printable STL." },
 
     /* Bots & Mini Apps */
     { name: "DataCheck Naija", icon: "📶", category: "Bots & Mini Apps",
