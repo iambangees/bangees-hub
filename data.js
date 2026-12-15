@@ -79,6 +79,9 @@
       blurb: "A drum machine in your browser — pads, sequencer, presets." },
 
     /* Everyday Tools */
+    { name: "Invoice Naija", icon: "🧾", category: "Everyday Tools",
+      url: "https://iambangees.github.io/invoice-naija/",
+      blurb: "Free invoices & receipts for small businesses — bank details, amount in words, PDF." },
     { name: "USSD Naija", icon: "📱", category: "Everyday Tools",
       url: "https://iambangees.github.io/ussd-naija/",
       blurb: "Every Nigerian USSD code — banks, networks, government — one search." },
