@@ -44,6 +44,10 @@
       blurb: "Turn a photo into a 3D-printable relief plate." },
 
     /* Bots & Mini Apps */
+    { name: "DataCheck Naija", icon: "📶", category: "Bots & Mini Apps",
+      url: "https://iambangees.github.io/data-check/",
+      bot: "https://t.me/DataCheckNaijaBot",
+      blurb: "Compare MTN, Airtel, Glo & T2 data bundles by real ₦/GB value." },
     { name: "PrepNaija", icon: "🎓", category: "Bots & Mini Apps",
       url: "https://iambangees.github.io/prepnaija/",
       bot: "https://t.me/PrepNaijaJambBot",
