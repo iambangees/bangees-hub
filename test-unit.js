@@ -58,8 +58,8 @@ ok("group counts sum to total",
 ok("empty groups dropped",
   H.groupByCategory(H.filterProjects(D.PROJECTS, "Games", ""), D.CATEGORIES).length === 1);
 ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 33);
-ok("countByCategory Everyday = 14",
-  H.countByCategory(D.PROJECTS, "Everyday Tools") === 14);
+ok("countByCategory Everyday = 15",
+  H.countByCategory(D.PROJECTS, "Everyday Tools") === 15);
 const s = H.stats(D.PROJECTS, D.CATEGORIES);
 ok("stats computed", s.total === 33 && s.categories === 5 && s.bots === 4);
 
