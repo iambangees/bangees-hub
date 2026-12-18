@@ -8,7 +8,7 @@ function ok(name, cond) {
 }
 
 /* Data integrity */
-ok("36 projects listed", D.PROJECTS.length === 36);
+ok("37 projects listed", D.PROJECTS.length === 37);
 ok("5 categories", D.CATEGORIES.length === 5);
 ok("every project category is known",
   D.PROJECTS.every(p => D.CATEGORIES.includes(p.category)));
@@ -31,7 +31,7 @@ ok("Airtime Bridge labelled test phase",
 
 /* Filtering */
 ok("All + no query returns everything",
-  H.filterProjects(D.PROJECTS, "All", "").length === 36);
+  H.filterProjects(D.PROJECTS, "All", "").length === 37);
 ok("category filter Games = 4",
   H.filterProjects(D.PROJECTS, "Games", "").length === 4);
 ok("category filter AI = 7",
@@ -55,14 +55,14 @@ ok("5 groups in order", groups.length === 5 &&
   groups[0].category === "AI & Smart Tools" &&
   groups[4].category === "Platforms & Business");
 ok("group counts sum to total",
-  groups.reduce((a, g) => a + g.projects.length, 0) === 36);
+  groups.reduce((a, g) => a + g.projects.length, 0) === 37);
 ok("empty groups dropped",
   H.groupByCategory(H.filterProjects(D.PROJECTS, "Games", ""), D.CATEGORIES).length === 1);
-ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 36);
+ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 37);
 ok("countByCategory Everyday = 17",
   H.countByCategory(D.PROJECTS, "Everyday Tools") === 17);
 const s = H.stats(D.PROJECTS, D.CATEGORIES);
-ok("stats computed", s.total === 36 && s.categories === 5 && s.bots === 4);
+ok("stats computed", s.total === 37 && s.categories === 5 && s.bots === 4);
 
 /* Escaping */
 ok("escapeHtml", H.escapeHtml('<a href="x">&\'') ===
