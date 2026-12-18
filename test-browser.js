@@ -66,7 +66,7 @@ const server = http.createServer((req, res) => {
   log("YouTube hero link present", await page.$$eval("#heroSocials a",
     els => els.some(a => a.href === "https://www.youtube.com/@iambangees")));
   log("7 hero socials", await page.$$eval("#heroSocials a", els => els.length) === 7);
-  log("4 bot buttons", await page.$$eval(".card .bot", els => els.length) === 4);
+  log("5 bot buttons", await page.$$eval(".card .bot", els => els.length) === 5);
   log("6 chips (All + 5)", await page.$$eval(".chip", els => els.length) === 6);
 
   /* Icon system: SVG everywhere, zero emoji in rendered DOM */

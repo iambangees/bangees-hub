@@ -16,7 +16,7 @@ ok("every project has name/icon/blurb/https url",
   D.PROJECTS.every(p => p.name && p.icon && p.blurb && p.url.startsWith("https://")));
 ok("project names unique",
   new Set(D.PROJECTS.map(p => p.name)).size === D.PROJECTS.length);
-ok("4 bot links", D.PROJECTS.filter(p => p.bot).length === 4);
+ok("5 bot links", D.PROJECTS.filter(p => p.bot).length === 5);
 ok("bot links are t.me", D.PROJECTS.filter(p => p.bot)
   .every(p => p.bot.startsWith("https://t.me/")));
 ok("YouTube social present with real handle",
@@ -62,7 +62,7 @@ ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 37);
 ok("countByCategory Everyday = 17",
   H.countByCategory(D.PROJECTS, "Everyday Tools") === 17);
 const s = H.stats(D.PROJECTS, D.CATEGORIES);
-ok("stats computed", s.total === 37 && s.categories === 5 && s.bots === 4);
+ok("stats computed", s.total === 37 && s.categories === 5 && s.bots === 5);
 
 /* Escaping */
 ok("escapeHtml", H.escapeHtml('<a href="x">&\'') ===

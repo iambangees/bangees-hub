@@ -50,6 +50,7 @@
     /* Bots & Mini Apps */
     { name: "EPL Banter Naija", icon: "megaphone", category: "Bots & Mini Apps",
       url: "https://iambangees.github.io/epl-banter/",
+      bot: "https://t.me/EPLBanterNaijaBot",
       blurb: "Festive Premier League predictions, banter cards in English & Pidgin, and a club league table." },
     { name: "DataCheck Naija", icon: "signalCheck", category: "Bots & Mini Apps",
       url: "https://iambangees.github.io/data-check/",
