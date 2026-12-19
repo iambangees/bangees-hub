@@ -87,6 +87,9 @@
       blurb: "A drum machine in your browser — pads, sequencer, presets." },
 
     /* Everyday Tools */
+    { name: "Come Find Me", icon: "pinRoute", category: "Everyday Tools",
+      url: "https://iambangees.github.io/come-find-me/",
+      blurb: "Find each other live — share a code, follow the route, radar for the last metres. Temporary and mutual, nothing stored." },
     { name: "CV Naija", icon: "cvDoc", category: "Everyday Tools",
       url: "https://iambangees.github.io/cv-naija/",
       blurb: "Free CV builder — 6 templates, ATS-safe option, NYSC field, PDF export." },
