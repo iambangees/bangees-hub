@@ -73,6 +73,9 @@
       blurb: "Get a free one-page website demo for your business, right in Telegram." },
 
     /* Games */
+    { name: "Padi", icon: "pawCat", category: "Games",
+      url: "https://iambangees.github.io/padi/",
+      blurb: "Your personal phone pet — a 3D cat who repeats your voice, does backflips, sings, and chats in English or Pidgin." },
     { name: "Orange Hunt", icon: "orangeTarget", category: "Games",
       url: "https://orange-hunting-game.vercel.app",
       blurb: "The original — tap oranges, dodge bombs, beat the clock." },
