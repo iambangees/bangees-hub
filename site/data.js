@@ -90,6 +90,9 @@
       blurb: "A drum machine in your browser — pads, sequencer, presets." },
 
     /* Everyday Tools */
+    { name: "FixAm", icon: "fixWrench", category: "Everyday Tools",
+      url: "https://iambangees.github.io/fixam/",
+      blurb: "Snap what's broken, pick the symptom, get real repair guides — iFixit, YouTube teardowns, manuals — plus a teardown log." },
     { name: "Come Find Me", icon: "pinRoute", category: "Everyday Tools",
       url: "https://iambangees.github.io/come-find-me/",
       blurb: "Find each other live — share a code, follow the route, radar for the last metres. Temporary and mutual, nothing stored." },
