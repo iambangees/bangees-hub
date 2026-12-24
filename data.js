@@ -88,6 +88,9 @@
     { name: "Beat Lab", icon: "drumPads", category: "Games",
       url: "https://iambangees.github.io/beat-lab/",
       blurb: "A drum machine in your browser — pads, sequencer, presets." },
+    { name: "ClipPop", icon: "popSound", category: "Games",
+      url: "https://iambangees.github.io/clip-pop/",
+      blurb: "Meme soundboard — tap a famous line, hear it pop, share it. Record your own too." },
 
     /* Everyday Tools */
     { name: "FixAm", icon: "fixWrench", category: "Everyday Tools",
