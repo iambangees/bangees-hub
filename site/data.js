@@ -151,6 +151,10 @@
       url: "https://iambangees.github.io/agent-cards/",
       blurb: "Streak cards for Agent Roll Call." },
 
+    { name: "StoryForge", icon: "storyForge", category: "Everyday Tools",
+      url: "https://iambangees.github.io/story-forge/",
+      blurb: "Original tales forged fresh — every chapter in English, Hausa and Pidgin." },
+
     /* Platforms & Business */
     { name: "Discaro", icon: "compass", category: "Platforms & Business",
       url: "https://discaro.vercel.app",
