@@ -8,7 +8,7 @@ function ok(name, cond) {
 }
 
 /* Data integrity */
-ok("42 projects listed", D.PROJECTS.length === 42);
+ok("43 projects listed", D.PROJECTS.length === 43);
 ok("5 categories", D.CATEGORIES.length === 5);
 ok("every project category is known",
   D.PROJECTS.every(p => D.CATEGORIES.includes(p.category)));
@@ -31,11 +31,11 @@ ok("Airtime Bridge labelled test phase",
 
 /* Filtering */
 ok("All + no query returns everything",
-  H.filterProjects(D.PROJECTS, "All", "").length === 42);
+  H.filterProjects(D.PROJECTS, "All", "").length === 43);
 ok("category filter Games = 6",
   H.filterProjects(D.PROJECTS, "Games", "").length === 6);
-ok("category filter AI = 7",
-  H.filterProjects(D.PROJECTS, "AI & Smart Tools", "").length === 7);
+ok("category filter AI = 8",
+  H.filterProjects(D.PROJECTS, "AI & Smart Tools", "").length === 8);
 ok("search 'jamb' finds PrepNaija only",
   H.filterProjects(D.PROJECTS, "All", "jamb").map(p => p.name).join() === "PrepNaija");
 ok("search is case-insensitive",
@@ -55,14 +55,14 @@ ok("5 groups in order", groups.length === 5 &&
   groups[0].category === "AI & Smart Tools" &&
   groups[4].category === "Platforms & Business");
 ok("group counts sum to total",
-  groups.reduce((a, g) => a + g.projects.length, 0) === 42);
+  groups.reduce((a, g) => a + g.projects.length, 0) === 43);
 ok("empty groups dropped",
   H.groupByCategory(H.filterProjects(D.PROJECTS, "Games", ""), D.CATEGORIES).length === 1);
-ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 42);
+ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 43);
 ok("countByCategory Everyday = 20",
   H.countByCategory(D.PROJECTS, "Everyday Tools") === 20);
 const s = H.stats(D.PROJECTS, D.CATEGORIES);
-ok("stats computed", s.total === 42 && s.categories === 5 && s.bots === 5);
+ok("stats computed", s.total === 43 && s.categories === 5 && s.bots === 5);
 
 /* Escaping */
 ok("escapeHtml", H.escapeHtml('<a href="x">&\'') ===

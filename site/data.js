@@ -46,6 +46,9 @@
     { name: "Scan to 3D", icon: "cubeScan", category: "AI & Smart Tools",
       url: "https://iambangees.github.io/scan-to-3d/",
       blurb: "360° scan an item, spin it, export a printable STL." },
+    { name: "Velora", icon: "veloraVoice", category: "AI & Smart Tools",
+      url: "https://iambangees.github.io/velora/",
+      blurb: "Natural voice studio — turn scripts into speech on your device, no account." },
 
     /* Bots & Mini Apps */
     { name: "EPL Banter Naija", icon: "megaphone", category: "Bots & Mini Apps",
