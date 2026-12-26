@@ -8,7 +8,7 @@ function ok(name, cond) {
 }
 
 /* Data integrity */
-ok("43 projects listed", D.PROJECTS.length === 43);
+ok("44 projects listed", D.PROJECTS.length === 44);
 ok("5 categories", D.CATEGORIES.length === 5);
 ok("every project category is known",
   D.PROJECTS.every(p => D.CATEGORIES.includes(p.category)));
@@ -16,7 +16,7 @@ ok("every project has name/icon/blurb/https url",
   D.PROJECTS.every(p => p.name && p.icon && p.blurb && p.url.startsWith("https://")));
 ok("project names unique",
   new Set(D.PROJECTS.map(p => p.name)).size === D.PROJECTS.length);
-ok("5 bot links", D.PROJECTS.filter(p => p.bot).length === 5);
+ok("6 bot links", D.PROJECTS.filter(p => p.bot).length === 6);
 ok("bot links are t.me", D.PROJECTS.filter(p => p.bot)
   .every(p => p.bot.startsWith("https://t.me/")));
 ok("YouTube social present with real handle",
@@ -31,7 +31,7 @@ ok("Airtime Bridge labelled test phase",
 
 /* Filtering */
 ok("All + no query returns everything",
-  H.filterProjects(D.PROJECTS, "All", "").length === 43);
+  H.filterProjects(D.PROJECTS, "All", "").length === 44);
 ok("category filter Games = 6",
   H.filterProjects(D.PROJECTS, "Games", "").length === 6);
 ok("category filter AI = 8",
@@ -55,14 +55,14 @@ ok("5 groups in order", groups.length === 5 &&
   groups[0].category === "AI & Smart Tools" &&
   groups[4].category === "Platforms & Business");
 ok("group counts sum to total",
-  groups.reduce((a, g) => a + g.projects.length, 0) === 43);
+  groups.reduce((a, g) => a + g.projects.length, 0) === 44);
 ok("empty groups dropped",
   H.groupByCategory(H.filterProjects(D.PROJECTS, "Games", ""), D.CATEGORIES).length === 1);
-ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 43);
+ok("countByCategory All", H.countByCategory(D.PROJECTS, "All") === 44);
 ok("countByCategory Everyday = 20",
   H.countByCategory(D.PROJECTS, "Everyday Tools") === 20);
 const s = H.stats(D.PROJECTS, D.CATEGORIES);
-ok("stats computed", s.total === 43 && s.categories === 5 && s.bots === 5);
+ok("stats computed", s.total === 44 && s.categories === 5 && s.bots === 6);
 
 /* Escaping */
 ok("escapeHtml", H.escapeHtml('<a href="x">&\'') ===
