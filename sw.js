@@ -2,7 +2,7 @@
    the next load and HTML/JS can never mismatch from cache (FixAm v4
    pattern, 2026-12-21). Cache is only an offline fallback. Icons
    cache-first (they never change meaning). Cross-origin always network. */
-var CACHE = "bangees-hub-v18";
+var CACHE = "bangees-hub-v19";
 var ASSETS = ["./", "index.html", "data.js", "helpers.js", "icons.js", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
